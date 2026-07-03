@@ -231,6 +231,7 @@ export function CoachInsight() {
   const hasLiveData = !!(homeIntel || awayIntel);
   const srcLabel = coach.dataSource === "thesportsdb" ? "TheSportsDB"
     : coach.dataSource === "football-data" ? "football-data.org"
+    : coach.dataSource === "api-football" ? "API-Football"
     : null;
 
   return (
