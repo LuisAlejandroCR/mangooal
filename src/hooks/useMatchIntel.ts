@@ -250,6 +250,11 @@ async function fetchAPIFootball(rawName: string, apiKey: string, signal: AbortSi
 
 // ── Hook ──────────────────────────────────────────────────────────────────────
 
+// Intel is "good" only with 3+ games; a single-game result is too noisy to trust alone
+function isGoodIntel(intel: TeamIntel | null): intel is TeamIntel {
+  return intel !== null && intel.games >= 3;
+}
+
 export function useMatchIntel(homeName: string, awayName: string): MatchIntel {
   const [state, setState] = useState<MatchIntel>({ home: null, away: null, isLoading: false });
   const fdKey   = (import.meta.env.VITE_FOOTBALL_DATA_KEY  as string | undefined) ?? "";
@@ -269,24 +274,25 @@ export function useMatchIntel(homeName: string, awayName: string): MatchIntel {
       let home = rawHome;
       let away = rawAway;
 
-      // Tier 2: football-data.org (free key)
-      if (fdKey && (!home || !away)) {
+      // Tier 2: football-data.org — fires if any team is missing or has < 3 games
+      if (fdKey && (!isGoodIntel(home) || !isGoodIntel(away))) {
         const [fdHome, fdAway] = await Promise.all([
-          !home ? fetchFD(homeName, fdKey, ac.signal).catch(() => null) : Promise.resolve(null),
-          !away ? fetchFD(awayName, fdKey, ac.signal).catch(() => null) : Promise.resolve(null),
+          !isGoodIntel(home) ? fetchFD(homeName, fdKey, ac.signal).catch(() => null) : Promise.resolve(null),
+          !isGoodIntel(away) ? fetchFD(awayName, fdKey, ac.signal).catch(() => null) : Promise.resolve(null),
         ]);
-        if (fdHome) home = fdHome;
-        if (fdAway) away = fdAway;
+        // Prefer whichever source has more games
+        if (fdHome && (fdHome.games > (home?.games ?? 0))) home = fdHome;
+        if (fdAway && (fdAway.games > (away?.games ?? 0))) away = fdAway;
       }
 
-      // Tier 3: API-Football via RapidAPI (free key, best national-team coverage)
-      if (apifKey && (!home || !away)) {
+      // Tier 3: API-Football (api-sports.io) — fires if any team still missing or has < 3 games
+      if (apifKey && (!isGoodIntel(home) || !isGoodIntel(away))) {
         const [afHome, afAway] = await Promise.all([
-          !home ? fetchAPIFootball(homeName, apifKey, ac.signal).catch(() => null) : Promise.resolve(null),
-          !away ? fetchAPIFootball(awayName, apifKey, ac.signal).catch(() => null) : Promise.resolve(null),
+          !isGoodIntel(home) ? fetchAPIFootball(homeName, apifKey, ac.signal).catch(() => null) : Promise.resolve(null),
+          !isGoodIntel(away) ? fetchAPIFootball(awayName, apifKey, ac.signal).catch(() => null) : Promise.resolve(null),
         ]);
-        if (afHome) home = afHome;
-        if (afAway) away = afAway;
+        if (afHome && (afHome.games > (home?.games ?? 0))) home = afHome;
+        if (afAway && (afAway.games > (away?.games ?? 0))) away = afAway;
       }
 
       if (!ac.signal.aborted) setState({ home, away, isLoading: false });
