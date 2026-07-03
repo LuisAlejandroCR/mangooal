@@ -300,8 +300,16 @@ export function PredictionDetail() {
       setSubmittedTxHash(result.hash);
       setSubmittedPreview(false);
       setSubmitted(true);
-    } catch {
-      // error surfaces through the hook state
+    } catch (err) {
+      // On insufficient funds: save locally so the pick isn't lost.
+      // User can re-open and re-submit once they top up (before deadline).
+      const e = err instanceof Error ? err : new Error(String(err));
+      if (isInsufficientFunds(e)) {
+        saveLocalPick({ ...localEntry, source: "preview" }, address);
+        setSubmittedPreview(true);
+        setSubmitted(true);
+      }
+      // All errors (including insufficient funds) still surface through hook state
     }
   }
 
