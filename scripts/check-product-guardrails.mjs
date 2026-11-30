@@ -1,3 +1,6 @@
+// check-product-guardrails.mjs: the test entry point. Verifies the product claims in
+// the README still match what the code actually does, so docs cannot drift silently.
+
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";

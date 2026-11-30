@@ -1,3 +1,5 @@
+// LanguageToggle.tsx: the English/Spanish switch.
+
 import { useLanguage, type Language } from "../i18n";
 
 const OPTIONS: { value: Language; label: string }[] = [

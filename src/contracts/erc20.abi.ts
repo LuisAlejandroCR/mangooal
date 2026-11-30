@@ -1,3 +1,5 @@
+// erc20.abi.ts: the minimal ERC-20 ABI used for balance reads and approvals.
+
 export const ERC20_ABI = [
   {
     type: "function",

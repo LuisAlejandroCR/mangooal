@@ -1,3 +1,5 @@
+// BottomNav.tsx: the bottom tab bar, tracking which root tab is active.
+
 import { useLocation, useNavigate } from "react-router-dom";
 import { useLanguage } from "../i18n";
 

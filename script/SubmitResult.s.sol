@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
+// SubmitResult.s.sol: Foundry script submitting a final match result on-chain.
+
 import "forge-std/Script.sol";
 import "../contracts/MangooalLedger.sol";
 

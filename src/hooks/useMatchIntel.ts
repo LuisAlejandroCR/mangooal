@@ -1,6 +1,7 @@
-import { useState, useEffect } from "react";
+// useMatchIntel.ts: builds a team form profile from public football APIs, normalizing
+// team names across providers and caching per session.
 
-// ── Types ──────────────────────────────────────────────────────────────────────
+import { useState, useEffect } from "react";
 
 export type TeamIntel = {
   wins: number;
@@ -20,7 +21,7 @@ export type MatchIntel = {
   isLoading: boolean;
 };
 
-// ── Form scoring (most recent first, weights sum to 1.0) ──────────────────────
+// Form scoring (most recent first, weights sum to 1.0)
 
 const FORM_WEIGHTS = [0.30, 0.25, 0.20, 0.15, 0.10];
 
@@ -32,7 +33,7 @@ function scoreOutcomes(outcomes: Array<"W" | "D" | "L">): number {
   return s; // 0–1
 }
 
-// ── Name normalisation ────────────────────────────────────────────────────────
+// Name normalisation
 
 const TSDB_NAMES: Record<string, string> = {
   "usa": "United States",
@@ -63,11 +64,11 @@ const APIF_NAMES: Record<string, string> = {
 const norm = (map: Record<string, string>, raw: string) =>
   map[raw.toLowerCase().trim()] ?? raw;
 
-// ── Session-level cache (reset on page reload) ────────────────────────────────
+// Session-level cache (reset on page reload)
 
 const _cache = new Map<string, TeamIntel | null>();
 
-// ── Primary: TheSportsDB (no API key, CORS-open) ──────────────────────────────
+// Primary: TheSportsDB (no API key, CORS-open)
 
 async function fetchTSDB(rawName: string, signal: AbortSignal): Promise<TeamIntel | null> {
   const name = norm(TSDB_NAMES, rawName);
@@ -129,7 +130,7 @@ async function fetchTSDB(rawName: string, signal: AbortSignal): Promise<TeamInte
   return intel;
 }
 
-// ── Backup 1: football-data.org (requires VITE_FOOTBALL_DATA_KEY) ─────────────
+// Backup 1: football-data.org (requires VITE_FOOTBALL_DATA_KEY)
 
 async function fetchFD(rawName: string, apiKey: string, signal: AbortSignal): Promise<TeamIntel | null> {
   const name = norm(FD_NAMES, rawName);
@@ -183,7 +184,7 @@ async function fetchFD(rawName: string, apiKey: string, signal: AbortSignal): Pr
   return intel;
 }
 
-// ── Backup 2: API-Football direct (requires VITE_API_FOOTBALL_KEY) ────────────
+// Backup 2: API-Football direct (requires VITE_API_FOOTBALL_KEY)
 // Free tier: 100 calls/day — sign up at dashboard.api-sports.io
 // Use type=national to always resolve the national team, never a club.
 
@@ -247,8 +248,6 @@ async function fetchAPIFootball(rawName: string, apiKey: string, signal: AbortSi
   _cache.set(key, intel);
   return intel;
 }
-
-// ── Hook ──────────────────────────────────────────────────────────────────────
 
 // Intel is "good" only with 3+ games; a single-game result is too noisy to trust alone
 function isGoodIntel(intel: TeamIntel | null): intel is TeamIntel {

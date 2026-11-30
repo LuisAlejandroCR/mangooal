@@ -1,3 +1,5 @@
+// useMiniPay.ts: detects whether the app is running inside the MiniPay in-app browser.
+
 import { useEffect, useState } from "react";
 import { useAccount } from "wagmi";
 import { analytics } from "../lib/analytics";

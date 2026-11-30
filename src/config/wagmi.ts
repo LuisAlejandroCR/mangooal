@@ -1,3 +1,6 @@
+// wagmi.ts: the two wagmi configs — one wrapped for Privy, one standalone injected —
+// both pinned to Celo mainnet.
+
 import { http, createConfig as createWagmiConfig } from "wagmi";
 import { celo } from "wagmi/chains";
 import { injected } from "wagmi/connectors";

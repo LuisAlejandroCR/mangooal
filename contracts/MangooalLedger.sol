@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
+// MangooalLedger.sol: the on-chain ledger for campaigns, matches, commit-reveal score
+// predictions, points and coach passes. Role-gated, pausable and reentrancy-guarded;
+// predictions are committed as a hash first so a pick cannot be changed after lock.
+
 import "@openzeppelin/contracts/access/AccessControl.sol";
 import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";

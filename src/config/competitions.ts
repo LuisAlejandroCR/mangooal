@@ -1,3 +1,6 @@
+// competitions.ts: the supported competitions plus the helpers that map an API fixture
+// onto MatchData and filter matches by live/schedule/finished.
+
 import { keccak256, toHex } from "viem";
 import type { MatchData } from "../components/MatchCard";
 import type { Language } from "../i18n";

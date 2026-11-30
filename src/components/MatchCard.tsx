@@ -1,3 +1,6 @@
+// MatchCard.tsx: a single fixture card — badge, live status and a kickoff countdown
+// that ticks every second.
+
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useLanguage } from "../i18n";

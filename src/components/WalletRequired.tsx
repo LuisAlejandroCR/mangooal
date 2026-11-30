@@ -1,3 +1,6 @@
+// WalletRequired.tsx: the gate shown when no wallet is connected. Renders the Privy or
+// the standalone login path depending on which provider tree is active.
+
 import { useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { usePrivy } from "@privy-io/react-auth";
@@ -7,7 +10,7 @@ import { PrivyActiveContext } from "../App";
 import { useMiniPay } from "../hooks/useMiniPay";
 import { useLanguage } from "../i18n";
 
-// ── Email / Privy login section (rendered only inside PrivyProvider) ───────────
+// Email / Privy login section (rendered only inside PrivyProvider)
 function PrivyLoginSection({ copy }: { copy: ReturnType<typeof useCopy> }) {
   const { login, ready } = usePrivy();
   return (
@@ -26,7 +29,7 @@ function PrivyLoginSection({ copy }: { copy: ReturnType<typeof useCopy> }) {
   );
 }
 
-// ── Injected wallet section (rendered in standalone wagmi tree) ───────────────
+// Injected wallet section (rendered in standalone wagmi tree)
 function StandaloneLoginSection({ copy }: { copy: ReturnType<typeof useCopy> }) {
   const { connect, isPending } = useConnect();
   return (
@@ -41,7 +44,6 @@ function StandaloneLoginSection({ copy }: { copy: ReturnType<typeof useCopy> }) 
   );
 }
 
-// ── Copy helper ───────────────────────────────────────────────────────────────
 function useCopy(language: "en" | "es") {
   return language === "es"
     ? {
@@ -66,7 +68,6 @@ function useCopy(language: "en" | "es") {
       };
 }
 
-// ── Main component ────────────────────────────────────────────────────────────
 export function WalletRequired() {
   const navigate = useNavigate();
   const { language } = useLanguage();

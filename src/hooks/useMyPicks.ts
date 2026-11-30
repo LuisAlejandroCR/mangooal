@@ -1,3 +1,6 @@
+// useMyPicks.ts: reads the connected wallet's pick, prediction and points for every
+// registered match and derives a status (committed, revealed, scored) for each.
+
 import { useAccount, useReadContracts } from "wagmi";
 import { MANGOAL_LEDGER_ABI } from "../contracts/mangoalLedger.abi";
 import { MANGOAL_LEDGER_ADDRESS, CONTRACT_LIVE, getSaltForReveal } from "./useMangoalLedger";

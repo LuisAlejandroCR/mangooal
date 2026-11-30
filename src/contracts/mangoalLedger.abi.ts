@@ -1,3 +1,6 @@
+// mangoalLedger.abi.ts: generated ABI for MangooalLedger. Regenerate from the contract
+// rather than hand-editing.
+
 export const MANGOAL_LEDGER_ABI = [
     {
         "type":  "constructor",

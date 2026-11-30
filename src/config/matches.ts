@@ -1,3 +1,6 @@
+// matches.ts: the campaign id and the registered World Cup fixtures with their kickoff
+// and lock times. These ids must stay in step with what is registered on-chain.
+
 import { keccak256, toHex } from "viem";
 
 // Matches keccak256(toHex("fifa-world-cup-2026")) in the frontend and
@@ -34,7 +37,7 @@ export type MatchConfig = {
 //         for e in d.get('events',[])]" 2>/dev/null
 //   done
 export const COPA_MATCHES: MatchConfig[] = [
-  // ── Round of 32 — June 29, 2026 ─────────────────────────────────────────
+  // Round of 32 — June 29, 2026
   {
     id: "wc26-r32-01",
     matchId: keccak256(toHex("wc26-r32-01")) as `0x${string}`,
@@ -71,7 +74,7 @@ export const COPA_MATCHES: MatchConfig[] = [
     kickoffAt: 1_782_781_200_000,  // 2026-06-30 01:00 UTC — Estadio BBVA, Guadalupe MX
     lockedAt:  1_782_779_400_000,  // 2026-06-30 00:30 UTC
   },
-  // ── Round of 32 — June 30, 2026 ─────────────────────────────────────────
+  // Round of 32 — June 30, 2026
   {
     id: "wc26-r32-04",
     matchId: keccak256(toHex("wc26-r32-04")) as `0x${string}`,
@@ -108,7 +111,7 @@ export const COPA_MATCHES: MatchConfig[] = [
     kickoffAt: 1_782_867_600_000,  // 2026-07-01 01:00 UTC — Estadio BBVA, Guadalupe MX
     lockedAt:  1_782_865_800_000,  // 2026-07-01 00:30 UTC
   },
-  // ── Round of 32 — July 1, 2026 ──────────────────────────────────────────
+  // Round of 32 — July 1, 2026
   {
     id: "wc26-r32-07",
     matchId: keccak256(toHex("wc26-r32-07")) as `0x${string}`,
@@ -133,7 +136,7 @@ export const COPA_MATCHES: MatchConfig[] = [
     kickoffAt: 1_782_936_000_000,  // 2026-07-01 20:00 UTC — Lumen Field, Seattle WA
     lockedAt:  1_782_934_200_000,  // 2026-07-01 19:30 UTC
   },
-  // ── Round of 32 — July 2, 2026 ──────────────────────────────────────────
+  // Round of 32 — July 2, 2026
   {
     id: "wc26-r32-09",
     matchId: keccak256(toHex("wc26-r32-09")) as `0x${string}`,
@@ -158,7 +161,7 @@ export const COPA_MATCHES: MatchConfig[] = [
     kickoffAt: 1_783_033_200_000,  // 2026-07-02 23:00 UTC — BMO Field, Toronto CA
     lockedAt:  1_783_031_400_000,  // 2026-07-02 22:30 UTC
   },
-  // ── Round of 32 — July 3, 2026 ──────────────────────────────────────────
+  // Round of 32 — July 3, 2026
   {
     id: "wc26-r32-11",
     matchId: keccak256(toHex("wc26-r32-11")) as `0x${string}`,
@@ -171,7 +174,7 @@ export const COPA_MATCHES: MatchConfig[] = [
     kickoffAt: 1_783_047_600_000,  // 2026-07-03 03:00 UTC — BC Place, Vancouver CA
     lockedAt:  1_783_045_800_000,  // 2026-07-03 02:30 UTC
   },
-  // ── Round of 32 — July 2, 2026 (early morning UTC) ─────────────────────────
+  // Round of 32 — July 2, 2026 (early morning UTC)
   {
     id: "wc26-r32-12",
     matchId: keccak256(toHex("wc26-r32-12")) as `0x${string}`,
@@ -184,7 +187,7 @@ export const COPA_MATCHES: MatchConfig[] = [
     kickoffAt: 1_782_950_400_000,  // 2026-07-02 00:00 UTC — SoFi Stadium, Inglewood CA
     lockedAt:  1_782_948_600_000,  // 2026-07-01 23:30 UTC
   },
-  // ── Round of 32 — July 3, 2026 ──────────────────────────────────────────
+  // Round of 32 — July 3, 2026
   {
     id: "wc26-r32-13",
     matchId: keccak256(toHex("wc26-r32-13")) as `0x${string}`,
@@ -209,7 +212,7 @@ export const COPA_MATCHES: MatchConfig[] = [
     kickoffAt: 1_783_116_000_000,  // 2026-07-03 22:00 UTC — Levi's Stadium, Santa Clara CA
     lockedAt:  1_783_114_200_000,  // 2026-07-03 21:30 UTC
   },
-  // ── Round of 32 — July 4, 2026 (early morning UTC) ─────────────────────────
+  // Round of 32 — July 4, 2026 (early morning UTC)
   {
     id: "wc26-r32-15",
     matchId: keccak256(toHex("wc26-r32-15")) as `0x${string}`,
@@ -222,7 +225,7 @@ export const COPA_MATCHES: MatchConfig[] = [
     kickoffAt: 1_783_128_600_000,  // 2026-07-04 01:30 UTC — Estadio Akron, Guadalajara MX
     lockedAt:  1_783_126_800_000,  // 2026-07-04 01:00 UTC
   },
-  // ── Round of 32 — July 4, 2026 ──────────────────────────────────────────
+  // Round of 32 — July 4, 2026
   {
     id: "wc26-r32-16",
     matchId: keccak256(toHex("wc26-r32-16")) as `0x${string}`,

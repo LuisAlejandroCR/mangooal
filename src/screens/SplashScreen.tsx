@@ -1,3 +1,5 @@
+// SplashScreen.tsx: the brief opening splash before the app shell takes over.
+
 import { useEffect } from "react";
 
 export function SplashScreen({ onDone }: { onDone: () => void }) {

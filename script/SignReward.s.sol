@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
+// SignReward.s.sol: Foundry script that produces the operator signature a wallet needs
+// to claim a promotional reward. Read-only — it signs, it does not broadcast.
+
 import "forge-std/Script.sol";
 import "../contracts/MangooalLedger.sol";
 

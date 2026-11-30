@@ -1,3 +1,6 @@
+// OnChainAudit.tsx: the public proof page for one pick — shows the commit, the reveal
+// and the scoring as recorded on-chain.
+
 import { useParams } from "react-router-dom";
 import { useAccount, useReadContracts } from "wagmi";
 import { CeloBadge } from "../components/CeloBadge";

@@ -1,3 +1,6 @@
+// RewardClaim.tsx: claims a promotional reward from a signed link, validating every
+// parameter before offering the claim.
+
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { formatUnits } from "viem";
 import { CeloBadge } from "../components/CeloBadge";

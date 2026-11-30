@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
+// RegisterMatches.s.sol: Foundry script registering the World Cup fixtures on-chain
+// with their kickoff and lock times.
+
 import "forge-std/Script.sol";
 import "../contracts/MangooalLedger.sol";
 
@@ -47,14 +50,14 @@ contract RegisterMatches is Script {
 
         vm.startBroadcast();
 
-        // ── 0. OPERATOR_ROLE pre-granted by Safe ──────────────────────────────
+        // 0. OPERATOR_ROLE pre-granted by Safe
         // Safe executed grantRole(OPERATOR_ROLE, deployer) before this script runs.
         // No self-grant needed (self-grant requires DEFAULT_ADMIN_ROLE which is gone).
         // At the end we renounceRole — role holders can renounce without admin rights.
         address me = msg.sender;
         console.log("Registering matches as:", me);
 
-        // ── Round of 32 (June 29 – July 3, 2026) ─────────────────────────────
+        // Round of 32 (June 29 – July 3, 2026)
         // Kickoff times confirmed via ESPN API (June 25, 2026).
         // lockedAt = kickoffAt - 1800 (predictions lock 30 min before kickoff).
 
@@ -187,7 +190,6 @@ contract RegisterMatches is Script {
             1783182600  // lockedAt:  2026-07-04 16:30 UTC
         );
 
-        // ── Cleanup ──────────────────────────────────────────────────────────
         // renounceRole = role holder gives up own role. No admin rights needed.
         ledger.renounceRole(ledger.OPERATOR_ROLE(), me);
         console.log("OPERATOR_ROLE renounced by broadcaster");

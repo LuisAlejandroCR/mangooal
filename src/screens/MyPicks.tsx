@@ -1,3 +1,6 @@
+// MyPicks.tsx: the connected wallet's picks, including reveal actions and the picks
+// saved locally before a wallet was connected.
+
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAccount } from "wagmi";

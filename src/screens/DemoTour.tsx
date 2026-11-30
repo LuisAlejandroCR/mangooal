@@ -1,3 +1,5 @@
+// DemoTour.tsx: the guided walkthrough shown to first-time and demo visitors.
+
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { LanguageToggle } from "../components/LanguageToggle";

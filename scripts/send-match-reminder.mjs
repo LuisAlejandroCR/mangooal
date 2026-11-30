@@ -16,26 +16,26 @@
 
 // lockedAt values are Unix seconds (= matches.ts lockedAt ms / 1000)
 const MATCHES = [
-  // ── June 29, 2026 ──────────────────────────────────────────────────────────
+  // June 29, 2026
   { id: "wc26-r32-01", home: "Brazil 🇧🇷",       away: "Japan 🇯🇵",        lockedAt: 1782750600 },
   { id: "wc26-r32-02", home: "Germany 🇩🇪",      away: "Paraguay 🇵🇾",     lockedAt: 1782763200 },
-  // ── June 30, 2026 ──────────────────────────────────────────────────────────
+  // June 30, 2026
   { id: "wc26-r32-03", home: "Netherlands 🇳🇱",  away: "Morocco 🇲🇦",      lockedAt: 1782779400 },
   { id: "wc26-r32-04", home: "Ivory Coast 🇨🇮",  away: "Norway 🇳🇴",       lockedAt: 1782837000 },
   { id: "wc26-r32-05", home: "France 🇫🇷",       away: "Sweden 🇸🇪",        lockedAt: 1782851400 },
-  // ── July 1, 2026 ───────────────────────────────────────────────────────────
+  // July 1, 2026
   { id: "wc26-r32-06", home: "Ecuador 🇪🇨",      away: "Mexico 🇲🇽",        lockedAt: 1782865800 },
   { id: "wc26-r32-07", home: "England 🏴󠁧󠁢󠁥󠁮󠁧󠁿",      away: "Congo DR 🇨🇩",     lockedAt: 1782919800 },
   { id: "wc26-r32-08", home: "Belgium 🇧🇪",      away: "Senegal 🇸🇳",       lockedAt: 1782934200 },
   { id: "wc26-r32-12", home: "USA 🇺🇸",          away: "Bosnia-Herz 🇧🇦",   lockedAt: 1782948600 },
-  // ── July 2, 2026 ───────────────────────────────────────────────────────────
+  // July 2, 2026
   { id: "wc26-r32-09", home: "Spain 🇪🇸",        away: "Austria 🇦🇹",       lockedAt: 1783017000 },
   { id: "wc26-r32-10", home: "Portugal 🇵🇹",     away: "Croatia 🇭🇷",       lockedAt: 1783031400 },
-  // ── July 3, 2026 ───────────────────────────────────────────────────────────
+  // July 3, 2026
   { id: "wc26-r32-11", home: "Switzerland 🇨🇭",  away: "Algeria 🇩🇿",       lockedAt: 1783045800 },
   { id: "wc26-r32-13", home: "Australia 🇦🇺",    away: "Egypt 🇪🇬",         lockedAt: 1783099800 },
   { id: "wc26-r32-14", home: "Argentina 🇦🇷",    away: "Cape Verde 🇨🇻",    lockedAt: 1783114200 },
-  // ── July 4, 2026 ───────────────────────────────────────────────────────────
+  // July 4, 2026
   { id: "wc26-r32-15", home: "Colombia 🇨🇴",     away: "Ghana 🇬🇭",         lockedAt: 1783126800 },
   { id: "wc26-r32-16", home: "Canada 🇨🇦",       away: "Morocco 🇲🇦",       lockedAt: 1783182600 },
 ];
@@ -64,7 +64,7 @@ async function sendMessage(text) {
   return json;
 }
 
-// ── Test mode: send a verification ping and exit ──────────────────────────────
+// Test mode: send a verification ping and exit
 if (TEST_MODE) {
   await sendMessage(
     "🤖 <b>Mangooal bot check</b>\n" +
@@ -75,7 +75,7 @@ if (TEST_MODE) {
   process.exit(0);
 }
 
-// ── Normal mode: notify any match locking in the next 45 minutes ─────────────
+// Normal mode: notify any match locking in the next 45 minutes
 const now = Math.floor(Date.now() / 1000);
 // 45-min window absorbs up to ~15 min of GH Actions scheduling delay
 const WINDOW_SECS = 45 * 60;

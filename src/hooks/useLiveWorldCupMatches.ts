@@ -1,3 +1,6 @@
+// useLiveWorldCupMatches.ts: joins the registered fixtures to live ESPN data, matching
+// teams by normalized name so naming differences between sources still line up.
+
 import { useMemo } from "react";
 
 import type { MatchData } from "../components/MatchCard";

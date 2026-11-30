@@ -1,3 +1,6 @@
+// Predictions.tsx: the home screen — the selected competition's fixtures with each
+// match showing any pick already saved for it.
+
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -199,7 +202,8 @@ export function Predictions() {
           </div>
         </div>
       </div>
-      )}
+      )}
+
 </div>
   );
 }

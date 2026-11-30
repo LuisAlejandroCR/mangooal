@@ -1,3 +1,6 @@
+// Challenge.tsx: head-to-head view against another wallet's pick for a match, read
+// straight from the contract.
+
 import { useState } from "react";
 import { useParams, useSearchParams, useNavigate } from "react-router-dom";
 import { useAccount, useReadContracts } from "wagmi";
@@ -7,7 +10,7 @@ import { MANGOAL_LEDGER_ADDRESS, CONTRACT_LIVE } from "../hooks/useMangoalLedger
 import { getMatchById, matchStatus, CAMPAIGN_ID } from "../config/matches";
 import { CeloBadge } from "../components/CeloBadge";
 
-// ── Types (mirror useMyPicks.ts) ──────────────────────────────────────────────
+// Types (mirror useMyPicks.ts)
 
 type PublicPickResult = {
   homeScore: number; awayScore: number; status: number;
@@ -166,7 +169,6 @@ export function Challenge() {
     } catch { }
   }
 
-  // ── Error states ────────────────────────────────────────────────────────────
   if (!registeredMatch || !challengerAddr) {
     return (
       <div className="screen">
@@ -184,7 +186,6 @@ export function Challenge() {
     );
   }
 
-  // ── Main render ─────────────────────────────────────────────────────────────
   return (
     <div className="screen">
       <div className="topbar">

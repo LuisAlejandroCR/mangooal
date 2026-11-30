@@ -1,3 +1,5 @@
+// Stats.tsx: live contract activity totals, with a link out to the contract on Celoscan.
+
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { CeloBadge } from "../components/CeloBadge";

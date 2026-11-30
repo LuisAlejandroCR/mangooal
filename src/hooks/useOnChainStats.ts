@@ -1,3 +1,6 @@
+// useOnChainStats.ts: totals commits, unique wallets, passes sold and rewards claimed
+// from contract events.
+
 import { useState, useEffect, useCallback } from "react";
 import { usePublicClient } from "wagmi";
 import { parseAbiItem } from "viem";

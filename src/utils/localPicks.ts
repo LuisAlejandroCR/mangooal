@@ -1,3 +1,6 @@
+// localPicks.ts: localStorage store for picks made before a wallet was connected, kept
+// per wallet so they can be reconciled once one is.
+
 export type LocalPick = {
   id: string;
   wallet?: string;

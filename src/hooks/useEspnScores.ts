@@ -1,3 +1,6 @@
+// useEspnScores.ts: fetches and parses the ESPN scoreboard into a normalized match
+// shape — status, clock and team records.
+
 import { useEffect, useMemo, useState } from "react";
 
 export type EspnStatus = "scheduled" | "in_progress" | "final" | "postponed";

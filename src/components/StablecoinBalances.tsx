@@ -1,3 +1,6 @@
+// StablecoinBalances.tsx: shows the balance of the selected stablecoin, narrowing the
+// choices to MiniPay's core tokens when running inside MiniPay.
+
 import { useEffect, useState } from "react";
 import { FEATURED_TOKENS } from "../config/stablecoins";
 import { useTokenBalances } from "../hooks/useTokenBalances";

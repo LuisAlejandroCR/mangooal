@@ -1,3 +1,6 @@
+// AllMatches.tsx: the full fixture list for a competition, with the live/schedule/
+// finished filter driven by the URL.
+
 import { useMemo } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { LanguageToggle } from "../components/LanguageToggle";

@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
+// RecordPoints.s.sol: Foundry script that records scored points for wallets, reading
+// the batch from a JSON file.
+
 import "forge-std/Script.sol";
 import "forge-std/StdJson.sol";
 import "../contracts/MangooalLedger.sol";

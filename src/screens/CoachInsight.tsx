@@ -1,3 +1,7 @@
+// CoachInsight.tsx: the coach-pass-gated match preview. Blends team form, attack and
+// defense into a strength estimate, falling back to a static table when the intel APIs
+// return nothing.
+
 import { useMemo } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useAccount } from "wagmi";
@@ -8,7 +12,7 @@ import { useEspnScores, findMatch } from "../hooks/useEspnScores";
 import { useLanguage } from "../i18n";
 import { useMatchIntel, type TeamIntel } from "../hooks/useMatchIntel";
 
-// ── FIFA ranking strength table (last-resort fallback) ────────────────────────
+// FIFA ranking strength table (last-resort fallback)
 const TEAM_STRENGTH: Record<string, number> = {
   "france": 0.95, "spain": 0.93, "argentina": 0.92, "england": 0.90,
   "portugal": 0.89, "netherlands": 0.88, "belgium": 0.87, "germany": 0.86, "brazil": 0.85,
@@ -149,8 +153,6 @@ function getCoachContext(
     dataSource: homeIntel?.source ?? awayIntel?.source ?? null,
   };
 }
-
-// ── Component ─────────────────────────────────────────────────────────────────
 
 export function CoachInsight() {
   const { id } = useParams<{ id: string }>();

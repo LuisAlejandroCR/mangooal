@@ -1,3 +1,6 @@
+// Ranking.tsx: the leaderboard, with a podium for the top three and the caller's own
+// row highlighted.
+
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAccount } from "wagmi";

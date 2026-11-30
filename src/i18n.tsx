@@ -1,3 +1,6 @@
+// i18n.tsx: the language provider and the English/Spanish copy, persisting the choice
+// to localStorage.
+
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
 export type Language = "en" | "es";

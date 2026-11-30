@@ -1,3 +1,6 @@
+// CoachPass.tsx: the coach pass purchase flow — pick a duration and a payment token,
+// check the balance covers it, then buy on-chain.
+
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { WalletRequired } from "../components/WalletRequired";

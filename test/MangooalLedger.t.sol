@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
+// MangooalLedger.t.sol: Foundry tests for the ledger — pick submission and editing,
+// the post-lock edit guard, idempotent points recording, and coach pass history.
+
 import "forge-std/Test.sol";
 import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
 import "../contracts/MangooalLedger.sol";

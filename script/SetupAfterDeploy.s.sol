@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
+// SetupAfterDeploy.s.sol: Foundry script for the one-time post-deploy setup — grants
+// roles, sets pass prices, creates the campaign, then drops the bootstrap role again.
+
 import "forge-std/Script.sol";
 import "../contracts/MangooalLedger.sol";
 
@@ -34,14 +37,14 @@ import "../contracts/MangooalLedger.sol";
  */
 contract SetupAfterDeploy is Script {
 
-    // ── Celo Mainnet stablecoin addresses ─────────────────────────────────────
+    // Celo Mainnet stablecoin addresses
     // Source: celopedia-skill/contracts.md (2026-04-15 snapshot)
     address constant USDM = 0x765DE816845861e75A25fCA122bb6898B8B1282a; // 18 dec
     address constant USDC = 0xcebA9300f2b948710d2653dD7B07f33A8B32118C; //  6 dec
     address constant USDT = 0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e; //  6 dec
     address constant COPM = 0x8A567e2aE79CA692Bd748aB832081C45de4041eA; // 18 dec
 
-    // ── Pass prices — mirrors PASS_AMOUNTS in useMangoalLedger.ts ─────────────
+    // Pass prices — mirrors PASS_AMOUNTS in useMangoalLedger.ts
     // 18-decimal tokens (USDm, COPm): use `ether` keyword (= 10^18)
     //  6-decimal tokens (USDC, USDT): explicit integers
     uint256 constant DAILY_COPM    =    500 ether; // 500 COPm
@@ -64,7 +67,7 @@ contract SetupAfterDeploy is Script {
     uint256 constant SEASON_USDT   =  7_000_000;
     uint256 constant SEASON_USDM   =  7 ether;     // 7.00 USDm
 
-    // ── FIFA World Cup 2026 campaign ──────────────────────────────────────────
+    // FIFA World Cup 2026 campaign
     // campaignId must match keccak256(toHex("fifa-world-cup-2026")) used in the frontend.
     // Starts after all groups resolve (June 28); ends after the Final + 48h reveal window.
     uint64 constant CAMPAIGN_STARTS = 1782604800; // 2026-06-28 00:00 UTC
@@ -76,7 +79,7 @@ contract SetupAfterDeploy is Script {
 
         vm.startBroadcast();
 
-        // ── 0. Bootstrap OPERATOR_ROLE onto the broadcaster ─────────────────
+        // 0. Bootstrap OPERATOR_ROLE onto the broadcaster
         // The Safe holds DEFAULT_ADMIN_ROLE and granted it to this EOA via a
         // single Safe tx. We now self-grant OPERATOR_ROLE so we can call
         // setPassPrice and createCampaign, then revoke it at the end.
@@ -84,7 +87,7 @@ contract SetupAfterDeploy is Script {
         ledger.grantRole(ledger.OPERATOR_ROLE(), me);
         console.log("OPERATOR_ROLE self-granted to broadcaster:", me);
 
-        // ── 1. Grant ORACLE_ROLE ────────────────────────────────────────────
+        // 1. Grant ORACLE_ROLE
         if (oracleAddr != address(0)) {
             ledger.grantRole(ledger.ORACLE_ROLE(), oracleAddr);
             console.log("ORACLE_ROLE granted to:", oracleAddr);
@@ -92,7 +95,7 @@ contract SetupAfterDeploy is Script {
             console.log("ORACLE_ADDRESS not set, skipping ORACLE_ROLE grant");
         }
 
-        // ── 2. Set pass prices (16 combinations: 4 types × 4 tokens) ───────
+        // 2. Set pass prices (16 combinations: 4 types × 4 tokens)
         // Daily (passType = 1)
         ledger.setPassPrice(1, COPM, DAILY_COPM);
         ledger.setPassPrice(1, USDC, DAILY_USDC);
@@ -119,7 +122,7 @@ contract SetupAfterDeploy is Script {
 
         console.log("Pass prices configured (16 combinations)");
 
-        // ── 3. Create FIFA World Cup 2026 campaign ───────────────────────────
+        // 3. Create FIFA World Cup 2026 campaign
         // keccak256(abi.encodePacked("fifa-world-cup-2026")) must equal
         // keccak256(toHex("fifa-world-cup-2026")) from the frontend — they hash
         // the same UTF-8 bytes, so the IDs will match.
@@ -133,7 +136,7 @@ contract SetupAfterDeploy is Script {
         console.log("  startsAt:", CAMPAIGN_STARTS, "(see CAMPAIGN_STARTS constant)");
         console.log("  endsAt  :", CAMPAIGN_ENDS,   "(see CAMPAIGN_ENDS constant)");
 
-        // ── 4. Revoke OPERATOR_ROLE from broadcaster (cleanup) ──────────────
+        // 4. Revoke OPERATOR_ROLE from broadcaster (cleanup)
         ledger.revokeRole(ledger.OPERATOR_ROLE(), me);
         console.log("OPERATOR_ROLE revoked from broadcaster");
 

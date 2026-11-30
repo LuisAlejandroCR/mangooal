@@ -1,3 +1,6 @@
+// useOnChainRanking.ts: builds the leaderboard by summing points events per wallet,
+// reading logs in block chunks and returning the top entries plus the caller's rank.
+
 import { useState, useEffect, useCallback } from "react";
 import { usePublicClient, useAccount } from "wagmi";
 import { parseAbiItem } from "viem";

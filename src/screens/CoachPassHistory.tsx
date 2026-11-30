@@ -1,3 +1,5 @@
+// CoachPassHistory.tsx: past coach pass purchases, each linking to its transaction.
+
 import { useNavigate } from "react-router-dom";
 import { useLanguage } from "../i18n";
 import { useCoachPassHistory } from "../hooks/useMangoalLedger";

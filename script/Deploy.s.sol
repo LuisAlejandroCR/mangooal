@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
+// Deploy.s.sol: Foundry script that deploys MangooalLedger.
+
 import "forge-std/Script.sol";
 
 import "../contracts/MangooalLedger.sol";
@@ -8,11 +10,11 @@ import "../contracts/MangooalLedger.sol";
 /**
  * Deploy MangooalLedger to Celo Mainnet.
  *
- * ── One-time Foundry setup ────────────────────────────────────────────────
+ * One-time Foundry setup
  *   forge install foundry-rs/forge-std --no-commit
  *   forge install OpenZeppelin/openzeppelin-contracts --no-commit
  *
- * ── Deploy ────────────────────────────────────────────────────────────────
+ * Deploy
  *   ADMIN_ADDRESS=0x...          \
  *   TREASURY_ADDRESS=0x...       \
  *   ETHERSCAN_API_KEY=...        \
@@ -28,7 +30,7 @@ import "../contracts/MangooalLedger.sol";
  *                (Celoscan uses the Etherscan V2 unified API; get a free key
  *                 at https://etherscan.io/register).
  *
- * ── After deployment ──────────────────────────────────────────────────────
+ * After deployment
  *   1. Checksum the deployed address (viem enforces strict EIP-55):
  *        cast to-checksum-address <deployed-address>
  *

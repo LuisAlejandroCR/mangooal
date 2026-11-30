@@ -1,3 +1,6 @@
+// useCommunityPicks.ts: aggregates the community's home/draw/away split for a match by
+// replaying pick events in block chunks, keeping only each wallet's latest pick.
+
 import { useState, useEffect, useCallback } from "react";
 import { usePublicClient } from "wagmi";
 import { parseAbiItem } from "viem";

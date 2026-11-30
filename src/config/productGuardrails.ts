@@ -1,3 +1,6 @@
+// productGuardrails.ts: the product claims the app is allowed to make. The test suite
+// checks these against the README so a claim cannot drift away from the code.
+
 export type ProductGuardrail = {
   id: string;
   title: string;

@@ -1,3 +1,6 @@
+// scores.ts: edge function serving live and finished scores, with football-data.org as
+// the fallback when the primary source has no data for the requested league and date.
+
 export const config = {
   runtime: "edge",
 };

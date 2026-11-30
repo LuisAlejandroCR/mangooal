@@ -1,3 +1,6 @@
+// PredictionDetail.tsx: the pick screen for a single match — enter a score, see the
+// community split, and commit it on-chain before the match locks.
+
 import { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { useAccount } from "wagmi";

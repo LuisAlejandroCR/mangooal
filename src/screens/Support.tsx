@@ -1,3 +1,5 @@
+// Support.tsx: the help and contact screen.
+
 import { useNavigate } from "react-router-dom";
 import { LanguageToggle } from "../components/LanguageToggle";
 import { useLanguage } from "../i18n";

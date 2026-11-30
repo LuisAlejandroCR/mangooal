@@ -1,3 +1,6 @@
+// fixtures.ts: edge function serving upcoming fixtures. Fronts football-data.org and
+// Sportmonks behind one shape so the API keys stay server-side.
+
 export const config = {
   runtime: "edge",
 };

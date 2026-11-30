@@ -1,3 +1,6 @@
+// useTokenBalances.ts: reads the featured stablecoin balances for a wallet, returning
+// both formatted and raw values.
+
 import { useReadContracts } from "wagmi";
 import { formatUnits } from "viem";
 import { celo } from "viem/chains";

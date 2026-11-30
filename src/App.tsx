@@ -1,3 +1,6 @@
+// App.tsx: app shell and routing. Runs one of two provider trees depending on whether
+// a Privy App ID is configured, and auto-connects the injected wallet inside MiniPay.
+
 import { createContext, useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { WagmiProvider as WagmiProviderOriginal } from "wagmi";
@@ -27,14 +30,13 @@ import { SplashScreen } from "./screens/SplashScreen";
 import { LanguageProvider } from "./i18n";
 import { analytics } from "./lib/analytics";
 
-// ── Auth mode context ─────────────────────────────────────────────────────────
+// Auth mode context
 // true = Privy is active; false = standalone wagmi (injected wallet only)
 export const PrivyActiveContext = createContext(false);
 
 const PRIVY_APP_ID = (import.meta.env.VITE_PRIVY_APP_ID as string | undefined) ?? "";
 const queryClient = new QueryClient();
 
-// ── MiniPay auto-connect (Privy mode) ────────────────────────────────────────
 function MiniPayAutoConnectPrivy() {
   const { connectOrCreateWallet } = useConnectOrCreateWallet();
   const { ready, authenticated } = usePrivy();
@@ -54,7 +56,6 @@ function MiniPayAutoConnectPrivy() {
   return null;
 }
 
-// ── MiniPay auto-connect (standalone wagmi mode) ──────────────────────────────
 function MiniPayAutoConnectStandalone() {
   const { connect } = useConnect();
   const { isConnected } = useAccount();
@@ -74,7 +75,7 @@ function MiniPayAutoConnectStandalone() {
   return null;
 }
 
-// ── Tabs / routing ────────────────────────────────────────────────────────────
+// Tabs / routing
 type RootTab = "picks" | "ranking" | "my-picks" | "coach-pass";
 const ROOT_TABS = new Set(["picks", "ranking", "my-picks", "coach-pass"]);
 
@@ -140,7 +141,7 @@ function AppShell() {
   );
 }
 
-// ── App content (shared between both trees) ───────────────────────────────────
+// App content (shared between both trees)
 function AppContent({ showSplash, onSplashDone }: { showSplash: boolean; onSplashDone: () => void }) {
   return (
     <LanguageProvider>
@@ -155,7 +156,7 @@ function AppContent({ showSplash, onSplashDone }: { showSplash: boolean; onSplas
   );
 }
 
-// ── Tree A: full Privy integration ────────────────────────────────────────────
+// Tree A: full Privy integration
 function AppWithPrivy() {
   const [showSplash, setShowSplash] = useState(
     () => typeof window !== "undefined" && window.location.pathname === "/"
@@ -189,7 +190,7 @@ function AppWithPrivy() {
   );
 }
 
-// ── Tree B: standalone wagmi (no Privy App ID configured) ─────────────────────
+// Tree B: standalone wagmi (no Privy App ID configured)
 function AppStandalone() {
   const [showSplash, setShowSplash] = useState(
     () => typeof window !== "undefined" && window.location.pathname === "/"

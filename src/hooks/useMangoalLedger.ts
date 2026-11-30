@@ -1,3 +1,7 @@
+// useMangoalLedger.ts: the contract binding — commit and reveal a prediction, buy a
+// coach pass, claim a reward. Also owns the local salt and tx-hash storage a reveal
+// needs later, since the salt only ever exists client-side.
+
 import { useEffect, useState } from "react";
 import { useWriteContract, useReadContract, useAccount, usePublicClient } from "wagmi";
 import { parseUnits } from "viem";
@@ -111,7 +115,6 @@ export function useCommitPrediction() {
   return { commit, txHash, isPending, error };
 }
 
-// hasActiveCoachPass
 export function useHasActiveCoachPass(walletAddress?: `0x${string}`) {
   // Fallback to zero address when undefined — query is disabled anyway,
   // but we need a valid args type to satisfy wagmi's strict generics.
@@ -253,7 +256,7 @@ export function useCoachPassHistory(walletAddress?: `0x${string}`) {
   return { items, isLoading };
 }
 
-// ── purchaseCoachPass ───────────────────────────────────────────────────────
+// purchaseCoachPass
 // Two-step: ERC-20 approve → ledger purchaseCoachPass.
 // Waits for approval confirmation (Celo ~1 s blocks) before purchasing.
 export type PurchaseStep = "idle" | "approving" | "purchasing" | "done" | "error";
@@ -336,7 +339,7 @@ export function usePurchaseCoachPass() {
   };
 }
 
-// ── revealPrediction ────────────────────────────────────────────────────────
+// revealPrediction
 // Called after lockedAt. Retrieves salt + scores from localStorage and reveals
 // the committed prediction on-chain.
 export function useRevealPrediction() {
@@ -375,7 +378,7 @@ export function useRevealPrediction() {
   return { reveal, txHash, isPending, error };
 }
 
-// ── claimPromotionalReward ──────────────────────────────────────────────────
+// claimPromotionalReward
 // Operator-signed claim (EIP-712). The signature + nonce are generated off-chain
 // by the operator and delivered to eligible users via the deep link:
 //   /claim?cid=0x...&token=0x...&amount=...&nonce=0&sig=0x...&label=...
